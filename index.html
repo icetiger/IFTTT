@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nightfall Survivors</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar glass">
+      <div class="brand">
+        <span class="brand-glow"></span>
+        <h1>Nightfall Survivors</h1>
+      </div>
+      <p class="subtitle">A gothic bullet-heaven challenge — survive until dawn.</p>
+    </header>
+
+    <main class="game-layout">
+      <aside class="panel glass info-panel">
+        <h2>How to Play</h2>
+        <ul>
+          <li>Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys.</li>
+          <li>Your character auto-attacks nearby enemies.</li>
+          <li>Collect blood shards to gain XP and level up.</li>
+          <li>Choose upgrades to outscale the swarm.</li>
+          <li>Survive for 12:00 to claim victory.</li>
+        </ul>
+      </aside>
+
+      <section class="game-card glass">
+        <canvas id="game" width="960" height="540" aria-label="Nightfall Survivors game canvas"></canvas>
+
+        <div id="hud" class="hud">
+          <div class="hud-block"><span>HP</span><strong id="hpText">100 / 100</strong></div>
+          <div class="hud-block"><span>Level</span><strong id="levelText">1</strong></div>
+          <div class="hud-block"><span>XP</span><strong id="xpText">0 / 40</strong></div>
+          <div class="hud-block"><span>Time</span><strong id="timeText">00:00</strong></div>
+          <div class="hud-block"><span>Kills</span><strong id="killText">0</strong></div>
+        </div>
+
+        <div id="overlay" class="overlay visible" role="dialog" aria-live="polite">
+          <div class="overlay-card glass">
+            <h2 id="overlayTitle">Nightfall Survivors</h2>
+            <p id="overlayText">Survive until dawn while the horde grows stronger.</p>
+            <div id="upgradeChoices" class="upgrade-choices"></div>
+            <button id="startBtn" class="cta">Start Hunt</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel glass stats-panel">
+        <h2>Build</h2>
+        <dl>
+          <div><dt>Damage</dt><dd id="statDamage">16</dd></div>
+          <div><dt>Attack Speed</dt><dd id="statAtk">1.20/s</dd></div>
+          <div><dt>Projectile Speed</dt><dd id="statProj">420</dd></div>
+          <div><dt>Move Speed</dt><dd id="statMove">260</dd></div>
+          <div><dt>Pickup Range</dt><dd id="statPickup">74</dd></div>
+          <div><dt>Crit Chance</dt><dd id="statCrit">8%</dd></div>
+        </dl>
+      </aside>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
